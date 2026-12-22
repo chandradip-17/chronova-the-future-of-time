@@ -13,14 +13,16 @@ export const test = base.extend<{ page: Page; allowErrors: { value: boolean } }>
   allowErrors: async ({}, use) => use({ value: false }),
   page: async ({ page, allowErrors }, use) => {
     const problems: string[] = [];
+    const failed: string[] = [];
     page.on('pageerror', (e) => problems.push(e.message));
+    page.on('requestfailed', (r) => failed.push(`${r.failure()?.errorText} ${r.url()}`));
     page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
     await page.route('https://api.open-meteo.com/**', (r) => r.fulfill({ json: WEATHER }));
     await page.route('https://geocoding-api.open-meteo.com/**', (r) => r.fulfill({
       json: { results: [{ id: 99, name: 'Tromsø', admin1: 'Troms', country: 'Norway', timezone: 'Europe/Oslo', latitude: 69.65, longitude: 18.96 }] },
     }));
     await use(page);
-    if (!allowErrors.value) expect(problems).toEqual([]);
+    if (!allowErrors.value) expect(problems, `Failed requests: ${failed.join(', ') || 'none'}`).toEqual([]);
   },
 });
 

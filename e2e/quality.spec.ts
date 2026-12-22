@@ -134,3 +134,16 @@ test('phone: the planner date never breaks inside a word, and no preview text is
     .filter((e) => !e.children.length && e.textContent!.trim() && !e.closest('.sr-only') && parseFloat(getComputedStyle(e).fontSize) < 9).map((e) => e.textContent));
   expect(tiny).toEqual([]);
 });
+
+test('timeline labels stay inside the timeline at every hour of the day', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await visit(page, '/', { at: new Date('2026-12-22T18:35:00Z') });
+  for (let hour = 0; hour < 24; hour++) {
+    const out = await page.getByTestId('scrubber').evaluate((el) => {
+      const track = el.getBoundingClientRect();
+      return [...el.parentElement!.nextElementSibling!.children].filter((c) => { const r = c.getBoundingClientRect(); return r.width > 0 && (r.left < track.left - 1 || r.right > track.right + 1); }).map((c) => c.textContent);
+    });
+    expect(out, `${hour} hours in`).toEqual([]);
+    await page.clock.fastForward(3_600_000);
+  }
+});

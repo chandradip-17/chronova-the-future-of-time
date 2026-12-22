@@ -91,8 +91,9 @@ export function TimeScrubber({ className }: { className?: string }) {
         />
       </div>
       <div aria-hidden className="relative mt-1 h-5 text-xs text-muted">
+        {/* Labels near an end stay inside the track instead of hanging over the edge. */}
         {ticks.map((t) => (
-          <span key={t.left} className={cx('tabular absolute -translate-x-1/2 whitespace-nowrap', t.midnight ? 'font-semibold text-text' : 'max-sm:hidden')} style={{ left: `${t.left}%` }}>
+          <span key={t.left} className={cx('tabular absolute whitespace-nowrap', t.midnight ? 'font-semibold text-text' : 'max-sm:hidden')} style={{ left: `clamp(0px, ${t.left}% - 2.25rem, 100% - 4.5rem)`, width: '4.5rem', textAlign: t.left < 10 ? 'left' : t.left > 90 ? 'right' : 'center' }}>
             {t.label}
           </span>
         ))}

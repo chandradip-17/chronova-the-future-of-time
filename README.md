@@ -77,7 +77,7 @@ npm start
 
 Import the repository; `vercel.json` holds the settings. Vercel serves `dist/`, and `api/index.ts` runs the same API as `npm start`. To connect Claude, add `ANTHROPIC_API_KEY` under Settings, Environment Variables, mark it as sensitive, then redeploy. Read [Before you go live](docs/API.md#before-you-go-live) first: anyone who can open the site can then use your credits.
 
-To run the browser tests against a deployed site, set `PW_BASE_URL` to its address.
+To run the browser tests against a deployed site, set `PW_BASE_URL` to its address. Run them once with `--workers=1`, not repeatedly: Vercel answers many automated requests with a security check, which then fails the tests.
 
 ## Known limits
 
