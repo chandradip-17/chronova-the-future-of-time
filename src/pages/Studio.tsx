@@ -46,7 +46,7 @@ function StyleChoice({ s }: { s: Settings }) {
           <label key={style} className="relative">
             <input type="radio" name="clock-style" className="peer absolute inset-0 cursor-pointer opacity-0" checked={s.clockStyle === style} onChange={() => updateSettings({ clockStyle: style })} aria-label={STYLE_NAMES[style]} />
             <span className="grid h-28 grid-rows-[1fr_auto] justify-items-center rounded-2xl border border-line p-3 transition-colors duration-150 peer-checked:border-accent peer-checked:bg-raised-hover peer-hover:bg-raised peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
-              <span aria-hidden className="grid place-items-center overflow-clip"><ClockFace ts={now} zone={zone} style={style} animation="none" hour12={s.hour12} seconds={false} size={style === 'orbit' ? '2.1rem' : style === 'modern' ? '1.7rem' : '1.9rem'} /></span>
+              <span aria-hidden className="grid place-items-center overflow-clip"><ClockFace ts={now} zone={zone} style={style} animation="none" hour12={s.hour12} hidePeriod seconds={false} size={style === 'orbit' ? '2.1rem' : style === 'modern' ? '1.7rem' : '1.9rem'} /></span>
               <span className="flex items-center gap-1 text-sm">{s.clockStyle === style && <Check size={14} aria-hidden className="text-accent" />}{STYLE_NAMES[style]}</span>
             </span>
           </label>

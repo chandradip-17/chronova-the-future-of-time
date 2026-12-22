@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { createApp } from './app';
+import { createApp } from './app.js';
 
 if (existsSync('.env')) process.loadEnvFile('.env');
 const { ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, CHRONO_AI_ENABLED, TRUST_PROXY } = process.env;

@@ -43,7 +43,7 @@ It answers 503 when Claude is not configured. The app then uses its on-device en
 ### Safeguards
 
 - Input is validated with Zod and limited to 64 KB
-- 30 requests per 10 minutes per address, held in memory, so per server process
+- 30 requests per 10 minutes per address, held in memory, so per server process. On Vercel each running instance counts separately, so this slows abuse but does not cap spending
 - Requests from other origins are refused
 - A strict Content Security Policy and no upstream error details in responses
 - Event and task titles are passed as data, not as instructions

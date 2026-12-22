@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { readFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -39,6 +40,12 @@ describe('api', () => {
     expect(res.headers.get('x-content-type-options')).toBe('nosniff');
     expect(res.headers.get('x-powered-by')).toBeNull();
   });
+  it('sends the same security headers from Vercel as from this server', async () => {
+    const { headers } = JSON.parse(readFileSync('vercel.json', 'utf8')) as { headers: { headers: { key: string; value: string }[] }[] };
+    const res = await fetch(`${await serve({ aiEnabled: false })}/api/status`);
+    for (const { key, value } of headers[0]!.headers) expect(res.headers.get(key), key).toBe(value);
+  });
+
   it('refuses when no credentials are configured', async () => {
     expect((await ask(await serve({ aiEnabled: false }), valid)).status).toBe(503);
   });

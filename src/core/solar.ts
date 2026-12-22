@@ -2,7 +2,7 @@
  * Solar position from the NOAA low-precision equations. Good to about a minute
  * for sunrise and sunset at mid latitudes, and needs no network.
  */
-import { atMinutes, DAY, HOUR, MINUTE } from './time';
+import { atMinutes, DAY, HOUR, MINUTE } from './time.js';
 
 const RAD = Math.PI / 180;
 /** Centre of the sun at apparent sunrise: refraction plus the solar radius. */

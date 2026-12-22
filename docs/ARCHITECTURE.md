@@ -23,6 +23,7 @@ One store holds one number: how far the timeline is from now. Every view reads t
 | `src/services` | Alarm engine, audio, weather, assistant client | core, state |
 | `src/components`, `src/pages` | Interface. Pages load on demand. | all of the above |
 | `server` | API, Claude integration, static files | core |
+| `api` | The same API as a Vercel function | server |
 
 ## Decisions
 

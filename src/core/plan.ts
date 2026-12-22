@@ -1,5 +1,5 @@
 /** Day planning: fits focus blocks, breaks and meals around existing events. */
-import { atMinutes, HOUR, MINUTE, minutesOfDay } from './time';
+import { atMinutes, HOUR, MINUTE, minutesOfDay } from './time.js';
 
 export interface PlanItem {
   start: number;

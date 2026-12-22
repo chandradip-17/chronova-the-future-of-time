@@ -7,11 +7,11 @@ import { betaZodTool } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { z } from 'zod';
 import {
   clockChange, convert, meet, parseTime, planDay, timesIn, type Action, type AssistantContext, type Block, type Reply,
-} from '../src/core/assistant';
-import { findPlaces, searchCities, type City } from '../src/core/cities';
-import { rankTasks } from '../src/core/plan';
-import { formatDate, formatOffset, formatTime, offsetMinutes } from '../src/core/time';
-import type { AssistantRequest } from './schema';
+} from '../src/core/assistant.js';
+import { findPlaces, searchCities, type City } from '../src/core/cities.js';
+import { rankTasks } from '../src/core/plan.js';
+import { formatDate, formatOffset, formatTime, offsetMinutes } from '../src/core/time.js';
+import type { AssistantRequest } from './schema.js';
 
 export type AssistantEvent =
   | { type: 'text'; delta: string }

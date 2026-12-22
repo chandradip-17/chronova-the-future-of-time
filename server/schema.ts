@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { isValidZone } from '../src/core/time';
+import { isValidZone } from '../src/core/time.js';
 
 const zone = z.string().max(64).refine(isValidZone, 'Unknown time zone');
 const instant = z.number().finite().min(0).max(4_102_444_800_000);

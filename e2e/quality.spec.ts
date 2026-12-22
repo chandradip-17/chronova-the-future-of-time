@@ -33,7 +33,10 @@ for (const accent of ['violet', 'blue', 'mint', 'amber', 'rose']) {
       await visit(page, '/studio', { at: NOW });
       await page.evaluate((s) => localStorage.setItem('chronova:settings', JSON.stringify(s)), { theme, accent });
       await page.reload();
+      await page.getByRole('heading', { level: 1 }).waitFor();
       await page.clock.runFor(1500);
+      // Text that is still fading in has less contrast than it will have.
+      await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations === 1).map((a) => a.finished.catch(() => {}))));
       const { violations } = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
       expect(violations.flatMap((v) => v.nodes.map((n) => n.target.join(' ')))).toEqual([]);
     }
@@ -118,4 +121,16 @@ test.describe('offline', () => {
       await expect(page.getByRole('heading', { level: 1 })).toContainText(title!);
     }
   });
+});
+
+test('phone: the planner date never breaks inside a word, and no preview text is unreadably small', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await visit(page, '/plan', { at: new Date('2026-12-23T05:10:00Z') });
+  const box = await page.getByRole('heading', { name: /Wednesday 23 December 2026/ }).boundingBox();
+  expect(box!.height).toBeLessThan(70);
+  await page.goto('/#/studio');
+  await page.getByRole('heading', { level: 1, name: 'Studio' }).waitFor();
+  const tiny = await page.evaluate(() => [...document.querySelectorAll('fieldset .clock span')]
+    .filter((e) => !e.children.length && e.textContent!.trim() && !e.closest('.sr-only') && parseFloat(getComputedStyle(e).fontSize) < 9).map((e) => e.textContent));
+  expect(tiny).toEqual([]);
 });

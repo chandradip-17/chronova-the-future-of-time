@@ -20,6 +20,8 @@ export interface ClockFaceProps {
   hour12: boolean;
   seconds: boolean;
   millis?: boolean;
+  /** Leaves out AM or PM, which is unreadable in small previews. */
+  hidePeriod?: boolean;
   /** CSS font-size of the digits. */
   size: string;
 }
@@ -64,10 +66,11 @@ function Millis() {
   return <span ref={ref} className="tabular inline-block w-[1.9em] text-left" />;
 }
 
-export function ClockFace({ ts, zone, style, font = 'auto', animation = 'slide', hour12, seconds, millis, size }: ClockFaceProps) {
+export function ClockFace({ ts, zone, style, font = 'auto', animation = 'slide', hour12, seconds, millis, hidePeriod, size }: ClockFaceProps) {
   const reduced = useReducedMotion();
   const motionKind = reduced ? 'none' : animation;
-  const t = clockText(ts, zone, hour12);
+  const full = clockText(ts, zone, hour12);
+  const t = hidePeriod ? { ...full, period: '' } : full;
   const spoken = `${t.hour}:${t.minute}${t.period && ` ${t.period}`}, ${formatDate(ts, zone)}`;
   const vars = { fontSize: size, '--clock-font': FONTS[font] } as CSSProperties;
   const digits = (value: string, className?: string) => <Digits value={value} animation={motionKind} className={className} />;

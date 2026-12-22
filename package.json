@@ -15,7 +15,7 @@
     "preview": "vite preview",
     "start": "tsx server/index.ts",
     "typecheck": "tsc -p tsconfig.json",
-    "lint": "oxlint src server e2e",
+    "lint": "oxlint src server api e2e",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",

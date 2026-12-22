@@ -3,16 +3,16 @@
  * engine: it works offline, never guesses an offset, and says so when it does
  * not understand. The Claude-backed assistant calls these same functions as tools.
  */
-import { CITIES, findPlaces, type City, type PlaceMatch } from './cities';
+import { CITIES, findPlaces, type City, type PlaceMatch } from './cities.js';
 import {
   bestDay, bestWindows, explain, overlapMinutes, scanDay, STANDARD_DAYS, type MeetingWindow, type Participant,
-} from './meeting';
-import { buildPlan, rankTasks, type PlanItem, type RankableTask } from './plan';
-import { nextSunEvent, sunTimes } from './solar';
+} from './meeting.js';
+import { buildPlan, rankTasks, type PlanItem, type RankableTask } from './plan.js';
+import { nextSunEvent, sunTimes } from './solar.js';
 import {
   atMinutes, DAY, dayShift, formatDate, formatDifference, formatDuration, formatOffset, formatTime, MINUTE,
   nextTransition, offsetMinutes, startOfDay, wallTime, wallToInstant, WEEKDAYS, weekday,
-} from './time';
+} from './time.js';
 
 export interface AssistantEvent {
   id: string;

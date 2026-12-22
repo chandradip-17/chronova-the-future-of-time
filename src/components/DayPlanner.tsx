@@ -83,7 +83,8 @@ export function DayPlanner() {
       <Panel>
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <IconButton label="Previous day" onClick={() => setOffset((o) => o - 1)}><ChevronLeft size={20} aria-hidden /></IconButton>
-          <h2 className="min-w-0 flex-1 text-lg sm:text-xl" aria-live="polite">{offset === 0 ? 'Today, ' : ''}{formatDate(start, home.zone)}</h2>
+          {/* On a phone the date takes the first row to itself, so its words never break. */}
+          <h2 className="min-w-0 flex-1 text-lg max-sm:order-first max-sm:basis-full sm:text-xl" aria-live="polite">{offset === 0 ? 'Today, ' : ''}{formatDate(start, home.zone)}</h2>
           <IconButton label="Next day" onClick={() => setOffset((o) => o + 1)}><ChevronRight size={20} aria-hidden /></IconButton>
           {offset !== 0 && <Button onClick={() => setOffset(0)}>Today</Button>}
           <Button look="primary" onClick={() => newEvent()}><Plus size={18} aria-hidden />Add event</Button>

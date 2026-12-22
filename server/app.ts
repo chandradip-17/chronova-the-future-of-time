@@ -1,8 +1,8 @@
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { publicError, runAssistant } from './assistant';
-import { AssistantRequest } from './schema';
+import { publicError, runAssistant } from './assistant.js';
+import { AssistantRequest } from './schema.js';
 
 const CSP = [
   "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data:", "font-src 'self' data:",

@@ -1,4 +1,4 @@
-import { formatOffset, isValidZone, offsetMinutes } from './time';
+import { formatOffset, isValidZone, offsetMinutes } from './time.js';
 
 export interface City {
   id: string;

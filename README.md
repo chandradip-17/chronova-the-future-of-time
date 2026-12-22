@@ -73,6 +73,12 @@ npm start
 
 `npm start` serves the site and the API on http://localhost:8787. `dist/` can also be hosted as static files; the assistant then runs on the device only. Use HTTPS in production: browsers require it for notifications, wake lock and offline support.
 
+### Vercel
+
+Import the repository; `vercel.json` holds the settings. Vercel serves `dist/`, and `api/index.ts` runs the same API as `npm start`. To connect Claude, add `ANTHROPIC_API_KEY` under Settings, Environment Variables, mark it as sensitive, then redeploy. Read [Before you go live](docs/API.md#before-you-go-live) first: anyone who can open the site can then use your credits.
+
+To run the browser tests against a deployed site, set `PW_BASE_URL` to its address.
+
 ## Known limits
 
 - **Alarms, timers and reminders ring only while CHRONOVA is open** in a tab. Browsers do not let a web page wake itself after it is closed. The app says so on the alarm screen.

@@ -1,5 +1,5 @@
 /** Meeting intelligence: scores every start time and can explain each score. */
-import { dayNumber, MINUTE, minutesOfDay, WEEKDAYS, weekday } from './time';
+import { dayNumber, MINUTE, minutesOfDay, WEEKDAYS, weekday } from './time.js';
 
 export interface Participant {
   id: string;
